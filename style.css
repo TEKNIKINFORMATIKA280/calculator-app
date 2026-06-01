@@ -1,0 +1,421 @@
+/* Reset dan variabel global */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Dark mode (default) */
+    --bg-primary: #0a0e27;
+    --bg-secondary: #1a1f3a;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a8c0;
+    --display-bg: #0f1322;
+    --btn-bg: #1e243f;
+    --btn-hover: #2a3150;
+    --btn-active: #151a30;
+    --operator-bg: #2a1f4a;
+    --operator-hover: #3d2b6b;
+    --equals-bg: #6c2bd9;
+    --equals-hover: #7e3ce6;
+    --clear-bg: #3a1f2a;
+    --clear-hover: #4a2a3a;
+    --delete-bg: #2a251f;
+    --delete-hover: #3a352a;
+    --glass-bg: rgba(26, 31, 58, 0.7);
+    --border-glow: rgba(108, 43, 217, 0.3);
+    --neon-shadow: 0 0 10px rgba(108, 43, 217, 0.5);
+    --history-border: #2a3150;
+}
+
+[data-theme="light"] {
+    --bg-primary: #f0f2f5;
+    --bg-secondary: #ffffff;
+    --text-primary: #1a1f3a;
+    --text-secondary: #5a627a;
+    --display-bg: #e8eaef;
+    --btn-bg: #ffffff;
+    --btn-hover: #e8eaef;
+    --btn-active: #d0d4e0;
+    --operator-bg: #e5d9f5;
+    --operator-hover: #d4c4ed;
+    --equals-bg: #6c2bd9;
+    --equals-hover: #7e3ce6;
+    --clear-bg: #fde5e5;
+    --clear-hover: #fcd5d5;
+    --delete-bg: #fff0e5;
+    --delete-hover: #ffe0d5;
+    --glass-bg: rgba(255, 255, 255, 0.9);
+    --border-glow: rgba(108, 43, 217, 0.2);
+    --neon-shadow: 0 0 15px rgba(108, 43, 217, 0.4);
+    --history-border: #d0d4e0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: background 0.3s ease;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    animation: slideUpFadeIn 0.5s ease-out;
+}
+
+/* Animasi fade-in + slide-up */
+@keyframes slideUpFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Glassmorphism effect */
+.glass-effect {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.calculator {
+    padding: 25px;
+    transition: all 0.3s ease;
+}
+
+/* Header */
+.calculator-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calculator-header h2 {
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.calculator-header h2 span {
+    color: #6c2bd9;
+}
+
+.theme-toggle {
+    background: var(--btn-bg);
+    border: none;
+    font-size: 1.5rem;
+    padding: 8px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* Display section */
+.display-section {
+    background: var(--display-bg);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 25px;
+    text-align: right;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.history-display {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    min-height: 24px;
+    margin-bottom: 8px;
+    opacity: 0.8;
+}
+
+.current-display {
+    color: var(--text-primary);
+    font-size: 2.5rem;
+    font-weight: 700;
+    word-wrap: break-word;
+    word-break: break-all;
+    transition: all 0.2s ease;
+}
+
+/* Efek glow hijau untuk hasil */
+.current-display.glow {
+    animation: greenGlow 0.5s ease-out;
+}
+
+@keyframes greenGlow {
+    0% {
+        text-shadow: 0 0 0 rgba(72, 187, 120, 0);
+        color: var(--text-primary);
+    }
+    50% {
+        text-shadow: 0 0 20px rgba(72, 187, 120, 0.8);
+        color: #48bb78;
+    }
+    100% {
+        text-shadow: 0 0 0 rgba(72, 187, 120, 0);
+        color: var(--text-primary);
+    }
+}
+
+/* Grid tombol */
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    padding: 18px 12px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: var(--btn-bg);
+    color: var(--text-primary);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Hover effect - membesar */
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Active effect - menekan */
+.btn:active {
+    transform: scale(0.95);
+    transition: all 0.05s ease;
+}
+
+/* Tombol angka */
+.btn-number {
+    background: var(--btn-bg);
+}
+
+.btn-number:hover {
+    background: var(--btn-hover);
+}
+
+/* Tombol operator dengan efek neon */
+.btn-operator {
+    background: var(--operator-bg);
+    color: #9b6de0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    box-shadow: var(--neon-shadow);
+}
+
+.btn-operator:hover {
+    background: var(--operator-hover);
+    box-shadow: 0 0 20px rgba(108, 43, 217, 0.7);
+}
+
+/* Tombol Clear */
+.btn-clear {
+    background: var(--clear-bg);
+    color: #e53e3e;
+}
+
+.btn-clear:hover {
+    background: var(--clear-hover);
+}
+
+/* Tombol Delete */
+.btn-delete {
+    background: var(--delete-bg);
+    color: #ed8936;
+}
+
+.btn-equals {
+    background: var(--equals-bg);
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.btn-equals:hover {
+    background: var(--equals-hover);
+    box-shadow: 0 0 20px rgba(108, 43, 217, 0.5);
+}
+
+.zero-btn {
+    grid-column: span 1;
+}
+
+.mobile-equals {
+    display: none;
+}
+
+/* Riwayat */
+.history-section {
+    margin-top: 20px;
+    border-top: 1px solid var(--history-border);
+    padding-top: 15px;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.clear-history-btn {
+    background: none;
+    border: none;
+    color: #e53e3e;
+    cursor: pointer;
+    font-size: 0.8rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.clear-history-btn:hover {
+    background: var(--clear-bg);
+    transform: scale(1.05);
+}
+
+.history-list {
+    max-height: 120px;
+    overflow-y: auto;
+    font-size: 0.85rem;
+}
+
+.history-item {
+    padding: 8px;
+    margin: 4px 0;
+    background: var(--btn-bg);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.history-item:hover {
+    background: var(--btn-hover);
+    transform: translateX(5px);
+}
+
+.history-expression {
+    font-weight: 500;
+}
+
+.history-result {
+    color: #6c2bd9;
+    font-weight: 700;
+}
+
+.history-empty {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* Scrollbar styling */
+.history-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.history-list::-webkit-scrollbar-track {
+    background: var(--btn-bg);
+    border-radius: 10px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+    background: #6c2bd9;
+    border-radius: 10px;
+}
+
+/* Responsive untuk mobile */
+@media (max-width: 600px) {
+    .container {
+        max-width: 100%;
+        padding: 0;
+    }
+    
+    .calculator {
+        padding: 15px;
+    }
+    
+    .buttons-grid {
+        gap: 8px;
+    }
+    
+    .btn {
+        padding: 14px 10px;
+        font-size: 1.1rem;
+    }
+    
+    .btn-operator {
+        font-size: 1.3rem;
+    }
+    
+    .current-display {
+        font-size: 1.8rem;
+    }
+    
+    .btn-equals {
+        display: none;
+    }
+    
+    .mobile-equals {
+        display: block;
+    }
+}
+
+/* Animasi angka berjalan */
+@keyframes numberRoll {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.rolling-number {
+    animation: numberRoll 0.3s ease-out;
+}

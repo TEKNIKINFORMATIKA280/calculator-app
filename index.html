@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Kalkulator Modern Interaktif</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="calculator glass-effect">
+            <!-- Header dengan judul dan toggle mode -->
+            <div class="calculator-header">
+                <h2>Kalkulator<span> Modern</span></h2>
+                <button class="theme-toggle" id="themeToggle" aria-label="Ganti tema">
+                    🌙
+                </button>
+            </div>
+
+            <!-- Layar kalkulator -->
+            <div class="display-section">
+                <div class="history-display" id="historyDisplay"></div>
+                <div class="current-display" id="currentDisplay">0</div>
+            </div>
+
+            <!-- Tombol-tombol kalkulator -->
+            <div class="buttons-grid">
+                <!-- Baris 1 -->
+                <button class="btn btn-clear" data-action="clear">C</button>
+                <button class="btn btn-delete" data-action="delete">⌫</button>
+                <button class="btn btn-operator" data-operator="/">÷</button>
+                <button class="btn btn-operator" data-operator="*">×</button>
+
+                <!-- Baris 2 -->
+                <button class="btn btn-number" data-number="7">7</button>
+                <button class="btn btn-number" data-number="8">8</button>
+                <button class="btn btn-number" data-number="9">9</button>
+                <button class="btn btn-operator" data-operator="-">-</button>
+
+                <!-- Baris 3 -->
+                <button class="btn btn-number" data-number="4">4</button>
+                <button class="btn btn-number" data-number="5">5</button>
+                <button class="btn btn-number" data-number="6">6</button>
+                <button class="btn btn-operator" data-operator="+">+</button>
+
+                <!-- Baris 4 -->
+                <button class="btn btn-number" data-number="1">1</button>
+                <button class="btn btn-number" data-number="2">2</button>
+                <button class="btn btn-number" data-number="3">3</button>
+                <button class="btn btn-equals" id="equalsBtn">=</button>
+
+                <!-- Baris 5 -->
+                <button class="btn btn-number zero-btn" data-number="0">0</button>
+                <button class="btn btn-number" data-number=".">.</button>
+                <button class="btn btn-equals mobile-equals" id="mobileEqualsBtn">=</button>
+            </div>
+
+            <!-- Riwayat perhitungan -->
+            <div class="history-section">
+                <div class="history-header">
+                    <span>📜 Riwayat</span>
+                    <button class="clear-history-btn" id="clearHistoryBtn">Hapus</button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <div class="history-empty">Belum ada riwayat</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
